@@ -742,7 +742,7 @@
             </div>
             
             <!-- PC用リンクボタン -->
-            <a id="line-app-btn" href="#" target="_blank" class="w-full inline-flex justify-center items-center bg-line hover:bg-line-hover text-white font-bold py-3 px-4 rounded-lg transition shadow mb-3">
+            <a id="line-app-btn" href="#" target="_blank" onclick="trackLineAppOpen()" class="w-full inline-flex justify-center items-center bg-line hover:bg-line-hover text-white font-bold py-3 px-4 rounded-lg transition shadow mb-3">
                 LINEアプリを開く
             </a>
             
@@ -849,6 +849,7 @@
         function handleLineEntry() {
             trackGaEvent('line_consult_click', {
                 contact_method: 'line',
+                contact_action: 'open_line_consultation',
                 event_category: 'contact'
             });
 
@@ -869,6 +870,15 @@
                     if (btn) btn.href = LINE_URL;
                 }
             }
+        }
+
+        // PC表示時に「LINEアプリを開く」を選んだ回数を計測
+        function trackLineAppOpen() {
+            trackGaEvent('line_app_open_click', {
+                contact_method: 'line',
+                contact_action: 'open_line_app',
+                event_category: 'contact'
+            });
         }
 
         // GA4: お問い合わせフォームとLINE相談の計測
@@ -895,8 +905,9 @@
                 form.submit();
             };
 
-            window.gtag('event', 'generate_lead', {
+            window.gtag('event', 'contact_form_submit', {
                 contact_method: 'form',
+                contact_action: 'submit_free_consultation',
                 event_category: 'contact',
                 event_callback: submitForm,
                 transport_type: 'beacon'
