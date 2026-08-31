@@ -27,8 +27,8 @@
     <meta property="og:title" content="維持費0円のホームページ制作｜群馬県伊勢崎市・前橋・高崎｜AI Web Creator">
     <meta property="og:description" content="群馬県伊勢崎市を拠点に、維持費永久0円で高品質なLP・ホームページを制作。AI技術活用で最短3日納品。Googleマップ集客（MEO）対応。栃木・埼玉・長野もオンライン対応可能です。">
     <meta property="og:image" content="favicon.png">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:image" content="favicon.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="favicon.png">
     
     <!-- ★MEO対策：構造化データ -->
     <script type="application/ld+json">
@@ -97,7 +97,14 @@
             scroll-behavior: smooth;
             scroll-padding-top: 100px; 
         }
-        .hero-gradient { background: linear-gradient(135deg, #0F172A 0%, #1E40AF 100%); }
+        body { background: #f8fafc; }
+        .hero-gradient { background: radial-gradient(circle at 75% 20%, rgba(59,130,246,.34), transparent 30%), linear-gradient(135deg, #081225 0%, #102d68 58%, #1d4ed8 100%); }
+        .hero-grid { background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(to bottom, black, transparent 80%); }
+        .eyebrow { letter-spacing: .18em; }
+        .section-kicker { letter-spacing: .16em; font-size: .72rem; font-weight: 900; color: #2563eb; }
+        .soft-card { box-shadow: 0 18px 55px rgba(15,23,42,.08); }
+        .hover-lift { transition: transform .25s ease, box-shadow .25s ease; }
+        .hover-lift:hover { transform: translateY(-6px); box-shadow: 0 22px 45px rgba(15,23,42,.12); }
         .text-shadow { text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
         input:focus, textarea:focus, select:focus {
             outline: none;
@@ -112,6 +119,58 @@
         /* モーダル表示時のスタイル */
         .modal-active {
             display: flex !important;
+        }
+
+        /* Sleek visual refresh */
+        :root {
+            --ink: #09111f;
+            --ink-soft: #142238;
+            --blue: #3b82f6;
+            --cyan: #67e8f9;
+            --paper: #f5f7fb;
+            --line: rgba(15, 23, 42, .1);
+        }
+        body { background: var(--paper); color: #243247; }
+        .hero-gradient {
+            background:
+                radial-gradient(circle at 82% 16%, rgba(103,232,249,.2), transparent 22%),
+                radial-gradient(circle at 12% 80%, rgba(59,130,246,.2), transparent 30%),
+                linear-gradient(135deg, #070d18 0%, #0b1b35 55%, #123c86 100%);
+        }
+        .hero-grid { opacity: .55; background-size: 56px 56px; }
+        header.fixed { background: rgba(7, 13, 24, .78); border-bottom: 1px solid rgba(255,255,255,.1); box-shadow: 0 10px 35px rgba(2,6,23,.12); }
+        header.fixed .container { padding-top: 1rem; padding-bottom: 1rem; }
+        .hero-gradient .container { max-width: 1180px; }
+        .hero-gradient h1 { letter-spacing: -.055em; font-size: clamp(2.35rem, 5vw, 4.6rem); line-height: 1.08; }
+        .hero-gradient h1 .text-brandGold { color: var(--cyan); }
+        .hero-gradient .text-brandGold { color: var(--cyan); }
+        .hero-gradient .border-l-4 { border-left-width: 1px; border-color: rgba(103,232,249,.75); background: rgba(255,255,255,.055); backdrop-filter: blur(8px); }
+        .hero-gradient img { border-width: 1px; border-color: rgba(255,255,255,.22); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+        .hero-gradient .bg-white { background: rgba(255,255,255,.96); }
+        section { position: relative; }
+        section > .container { max-width: 1180px; }
+        section h2 { letter-spacing: -.035em; }
+        .soft-card, .hover-lift { box-shadow: 0 18px 50px rgba(15,23,42,.07); }
+        .hover-lift { border: 1px solid var(--line); border-top-width: 1px; border-radius: 1rem; background: rgba(255,255,255,.82); }
+        .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(15,23,42,.12); border-color: rgba(59,130,246,.35); }
+        .bg-brandBlue\/10 { background: linear-gradient(135deg, rgba(59,130,246,.08), rgba(103,232,249,.13)); border-width: 1px; border-color: rgba(59,130,246,.32); }
+        #services, #comparison { background: linear-gradient(180deg, #f5f7fb 0%, #eef3f9 100%); }
+        #services .bg-white, #comparison .bg-white { border: 1px solid var(--line); box-shadow: 0 16px 45px rgba(15,23,42,.06); }
+        #services .bg-white:hover, #comparison .bg-white:hover { transform: translateY(-4px); box-shadow: 0 25px 60px rgba(15,23,42,.11); }
+        #contact { background: #08111e; }
+        #contact .bg-white { border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 90px rgba(0,0,0,.25); }
+        input, textarea, select { background: #fbfcfe; border-color: rgba(15,23,42,.14); border-radius: .75rem; }
+        .radio-card { border-color: rgba(15,23,42,.12); }
+        .radio-card:has(input:checked) { box-shadow: 0 0 0 1px rgba(59,130,246,.25); }
+        footer { background: #060c16; border-top-color: rgba(255,255,255,.1); }
+        @media (max-width: 767px) {
+            .hero-gradient { padding-top: 8.5rem; }
+            .hero-gradient h1 { font-size: 2.55rem; }
+            section.py-20 { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
         }
     </style>
 </head>
@@ -155,23 +214,24 @@
     </header>
 
     <!-- 1. ヒーローセクション -->
-    <section class="hero-gradient text-white pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
+    <section class="hero-gradient text-white pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden relative">
+        <div class="hero-grid absolute inset-0 pointer-events-none"></div>
         <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
             <div class="space-y-6 text-center md:text-left animate-fade-in-up z-10">
+                <p class="eyebrow text-brandGold text-xs md:text-sm font-black uppercase">Web asset for local business</p>
                 <h1 class="text-3xl md:text-4xl lg:text-5xl font-black leading-tight text-shadow">
-                    まずはホームページの維持費をかけずに<br>
-                    始めてみませんか？
+                    固定費を抑えて、<br><span class="text-brandGold">集客の土台</span>をつくる。
                 </h1>
                 <p class="text-xl md:text-2xl font-bold text-slate-200">
                     「維持費永久0円」<br class="md:hidden">Web資産構築
                 </p>
-                <p class="text-sm md:text-base text-slate-300 leading-relaxed border-l-4 border-brandGold pl-4 bg-white/10 p-2 rounded">
+                <p class="text-sm md:text-base text-slate-300 leading-relaxed border-l-4 border-brandGold pl-4 bg-white/10 p-3 rounded-r-lg">
                     Googleマップ集客 × AI制作 × 広告運用。<br>
                     伊勢崎市から北関東のビジネスを加速させる。<br>
                     あなたのビジネスに「利益を残す資産」を作ります。
                 </p>
                 <div class="pt-6">
-                    <a href="#contact" class="inline-block bg-cta DEFAULT hover:bg-cta-hover text-white text-xl font-bold py-4 px-10 rounded-full shadow-xl transition transform hover:-translate-y-1 border-2 border-transparent hover:border-white/20">
+                    <a href="#contact" class="inline-block bg-cta hover:bg-cta-hover text-white text-xl font-bold py-4 px-10 rounded-full shadow-xl transition transform hover:-translate-y-1 border-2 border-transparent hover:border-white/20">
                         維持費0円の詳細を聞く <i class="fa-solid fa-arrow-down ml-2"></i>
                     </a>
                     <p class="text-xs text-slate-400 mt-2">※無理な営業は一切いたしません</p>
@@ -181,7 +241,7 @@
                 <div class="absolute -inset-4 bg-brandBlue/30 rounded-xl blur-2xl"></div>
                 <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Web Asset Building" class="relative rounded-xl shadow-2xl border-4 border-white/10 w-full transform rotate-2 hover:rotate-0 transition duration-700 object-cover h-[400px]">
                 
-                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-xl text-navy animate-bounce" style="animation-duration: 3s;">
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl text-navy animate-bounce" style="animation-duration: 3s;">
                     <div class="flex items-center gap-3">
                         <div class="bg-red-100 p-2 rounded-full text-red-600">
                             <i class="fa-solid fa-ban text-xl"></i>
@@ -204,21 +264,21 @@
                 <div class="w-20 h-1 bg-brandGold mx-auto rounded"></div>
             </div>
             <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                <div class="bg-slate-100 p-8 rounded-xl relative hover:-translate-y-2 transition duration-300 border-t-4 border-slate-300">
+                <div class="bg-slate-100 p-8 rounded-xl relative hover-lift border-t-4 border-slate-300">
                     <div class="mt-2 text-center">
                         <i class="fa-solid fa-file-invoice-dollar text-5xl text-slate-400 mb-4"></i>
                         <h3 class="text-xl font-bold mb-3 text-slate-700">更新もしないのに<br>毎月1万円の管理費</h3>
                         <p class="text-slate-600 text-sm">簡単な修正だけでも追加料金。5年リースで総額100万円以上払わされる。</p>
                     </div>
                 </div>
-                <div class="bg-slate-100 p-8 rounded-xl relative hover:-translate-y-2 transition duration-300 border-t-4 border-slate-300">
+                <div class="bg-slate-100 p-8 rounded-xl relative hover-lift border-t-4 border-slate-300">
                     <div class="mt-2 text-center">
                         <i class="fa-solid fa-ghost text-5xl text-slate-400 mb-4"></i>
                         <h3 class="text-xl font-bold mb-3 text-slate-700">作って終わりで<br>誰も見に来ない</h3>
                         <p class="text-slate-600 text-sm">「綺麗なサイト」はできたが、Googleマップにも出ず、問い合わせが来ない。</p>
                     </div>
                 </div>
-                <div class="bg-slate-100 p-8 rounded-xl relative hover:-translate-y-2 transition duration-300 border-t-4 border-slate-300">
+                <div class="bg-slate-100 p-8 rounded-xl relative hover-lift border-t-4 border-slate-300">
                     <div class="mt-2 text-center">
                         <i class="fa-solid fa-user-clock text-5xl text-slate-400 mb-4"></i>
                         <h3 class="text-xl font-bold mb-3 text-slate-700">修正依頼をしても<br>対応が遅い</h3>
@@ -261,7 +321,7 @@
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
                 
                 <!-- 1. LP制作プラン（メイン・モニター） -->
-                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-4 border-alert relative transform hover:-translate-y-1 transition duration-300 flex flex-col">
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-4 border-alert relative hover-lift flex flex-col">
                     <!-- バッジ -->
                     <div class="absolute top-0 right-0 bg-alert text-white text-xs font-bold px-3 py-1 rounded-bl-lg z-10 shadow-sm">
                         先着5名様限定(残り4枠)
@@ -645,7 +705,7 @@
                     </div>
 
                     <div class="text-center pt-4">
-                        <button type="submit" class="w-full md:w-auto inline-flex justify-center items-center bg-cta DEFAULT hover:bg-cta-hover text-white text-lg font-bold py-4 px-12 rounded-full shadow-lg transition transform hover:-translate-y-1">
+                        <button type="submit" class="w-full md:w-auto inline-flex justify-center items-center bg-cta hover:bg-cta-hover text-white text-lg font-bold py-4 px-12 rounded-full shadow-lg transition transform hover:-translate-y-1">
                             <i class="fa-regular fa-paper-plane mr-2"></i> 送信する
                         </button>
                     </div>
