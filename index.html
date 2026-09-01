@@ -75,6 +75,9 @@
             "@type": "Person",
             "name": "松原 透"
           },
+          "sameAs": [
+            "https://www.youtube.com/@AIJitsumuLab"
+          ],
           "potentialAction": {
             "@type": "ContactAction",
             "target": "https://ai-web-creator.jp/#contact"
@@ -652,10 +655,14 @@
                         「Webサイトはビジネスの資産であるべき」という信念のもと、AI技術を駆使して地方中小企業の固定費削減と集客を支援しています。
                         群馬県伊勢崎市を拠点に、前橋・高崎をはじめ、オンラインで北関東（埼玉・栃木・長野）のビジネスオーナー様の利益最大化に貢献します。
                     </p>
-                    <div class="mt-5">
+                    <div class="mt-5 flex flex-wrap justify-center md:justify-start gap-3">
                         <a href="https://note.com/fine_hebe267" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white border border-brandBlue text-brandBlue hover:bg-brandBlue hover:text-white font-bold py-2.5 px-5 rounded-full transition shadow-sm">
                             <i class="fa-solid fa-pen-nib"></i>
                             noteブログを見る
+                        </a>
+                        <a href="https://www.youtube.com/@AIJitsumuLab" target="_blank" rel="noopener noreferrer" onclick="trackYouTubeChannelClick()" class="inline-flex items-center gap-2 bg-red-600 border border-red-600 text-white hover:bg-red-700 font-bold py-2.5 px-5 rounded-full transition shadow-sm">
+                            <i class="fa-brands fa-youtube"></i>
+                            AI実務ラボをYouTubeで見る
                         </a>
                     </div>
                 </div>
@@ -903,7 +910,16 @@
             });
         }
 
-        // GA4: お問い合わせフォームとLINE相談の計測
+        // 公式YouTubeチャンネルへの導線を計測
+        function trackYouTubeChannelClick() {
+            trackGaEvent('youtube_channel_click', {
+                channel_name: 'AI実務ラボ',
+                link_destination: 'youtube',
+                event_category: 'content'
+            });
+        }
+
+        // GA4: お問い合わせ、LINE、YouTube導線の計測
         function trackGaEvent(eventName, parameters) {
             if (typeof window.gtag === 'function') {
                 window.gtag('event', eventName, parameters);
