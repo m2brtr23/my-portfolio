@@ -655,14 +655,10 @@
                         「Webサイトはビジネスの資産であるべき」という信念のもと、AI技術を駆使して地方中小企業の固定費削減と集客を支援しています。
                         群馬県伊勢崎市を拠点に、前橋・高崎をはじめ、オンラインで北関東（埼玉・栃木・長野）のビジネスオーナー様の利益最大化に貢献します。
                     </p>
-                    <div class="mt-5 flex flex-wrap justify-center md:justify-start gap-3">
-                        <a href="https://note.com/fine_hebe267" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white border border-brandBlue text-brandBlue hover:bg-brandBlue hover:text-white font-bold py-2.5 px-5 rounded-full transition shadow-sm">
+                    <div class="mt-5">
+                        <a href="https://note.com/fine_hebe267" target="_blank" rel="noopener noreferrer" onclick="trackNoteBlogClick()" class="inline-flex items-center gap-2 bg-white border border-brandBlue text-brandBlue hover:bg-brandBlue hover:text-white font-bold py-2.5 px-5 rounded-full transition shadow-sm">
                             <i class="fa-solid fa-pen-nib"></i>
                             noteブログを見る
-                        </a>
-                        <a href="https://www.youtube.com/@AIJitsumuLab" target="_blank" rel="noopener noreferrer" onclick="trackYouTubeChannelClick()" class="inline-flex items-center gap-2 bg-red-600 border border-red-600 text-white hover:bg-red-700 font-bold py-2.5 px-5 rounded-full transition shadow-sm">
-                            <i class="fa-brands fa-youtube"></i>
-                            AI実務ラボをYouTubeで見る
                         </a>
                     </div>
                 </div>
@@ -879,6 +875,7 @@
             trackGaEvent('line_consult_click', {
                 contact_method: 'line',
                 contact_action: 'open_line_consultation',
+                content_referrer: getContentReferrer(),
                 event_category: 'contact'
             });
 
@@ -906,17 +903,28 @@
             trackGaEvent('line_app_open_click', {
                 contact_method: 'line',
                 contact_action: 'open_line_app',
+                content_referrer: getContentReferrer(),
                 event_category: 'contact'
             });
         }
 
-        // 公式YouTubeチャンネルへの導線を計測
-        function trackYouTubeChannelClick() {
-            trackGaEvent('youtube_channel_click', {
-                channel_name: 'AI実務ラボ',
-                link_destination: 'youtube',
+        // noteブログへの導線を計測
+        function trackNoteBlogClick() {
+            trackGaEvent('note_blog_click', {
+                link_destination: 'note',
                 event_category: 'content'
             });
+        }
+
+        // YouTube／noteからの流入を、各問い合わせイベントに記録
+        function getContentReferrer() {
+            const utmSource = new URLSearchParams(window.location.search).get('utm_source');
+            if (utmSource === 'youtube' || utmSource === 'note') return utmSource;
+
+            const referrer = document.referrer.toLowerCase();
+            if (referrer.includes('youtube.com') || referrer.includes('youtu.be')) return 'youtube';
+            if (referrer.includes('note.com')) return 'note';
+            return 'other';
         }
 
         // GA4: お問い合わせ、LINE、YouTube導線の計測
@@ -946,6 +954,7 @@
             window.gtag('event', 'contact_form_submit', {
                 contact_method: 'form',
                 contact_action: 'submit_free_consultation',
+                content_referrer: getContentReferrer(),
                 event_category: 'contact',
                 event_callback: submitForm,
                 transport_type: 'beacon'
