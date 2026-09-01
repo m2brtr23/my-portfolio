@@ -875,7 +875,7 @@
             trackGaEvent('line_consult_click', {
                 contact_method: 'line',
                 contact_action: 'open_line_consultation',
-                content_referrer: getContentReferrer(),
+                ...getContentAttribution(),
                 event_category: 'contact'
             });
 
@@ -903,7 +903,7 @@
             trackGaEvent('line_app_open_click', {
                 contact_method: 'line',
                 contact_action: 'open_line_app',
-                content_referrer: getContentReferrer(),
+                ...getContentAttribution(),
                 event_category: 'contact'
             });
         }
@@ -916,15 +916,38 @@
             });
         }
 
-        // YouTube／noteからの流入を、各問い合わせイベントに記録
-        function getContentReferrer() {
-            const utmSource = new URLSearchParams(window.location.search).get('utm_source');
-            if (utmSource === 'youtube' || utmSource === 'note') return utmSource;
-
+        // YouTube／noteの掲載リンク別に、LP到達と相談アクションを紐づける
+        function getContentAttribution() {
+            const params = new URLSearchParams(window.location.search);
+            const utmSource = (params.get('utm_source') || '').toLowerCase();
             const referrer = document.referrer.toLowerCase();
-            if (referrer.includes('youtube.com') || referrer.includes('youtu.be')) return 'youtube';
-            if (referrer.includes('note.com')) return 'note';
-            return 'other';
+            let contentReferrer = 'other';
+
+            if (utmSource === 'youtube' || utmSource === 'note') {
+                contentReferrer = utmSource;
+            } else if (referrer.includes('youtube.com') || referrer.includes('youtu.be')) {
+                contentReferrer = 'youtube';
+            } else if (referrer.includes('note.com')) {
+                contentReferrer = 'note';
+            }
+
+            return {
+                content_referrer: contentReferrer,
+                content_medium: params.get('utm_medium') || (contentReferrer === 'other' ? 'none' : 'referral'),
+                content_campaign: params.get('utm_campaign') || 'unattributed',
+                content_item: params.get('utm_content') || 'not_specified'
+            };
+        }
+
+        function trackContentLpVisit() {
+            const attribution = getContentAttribution();
+            if (attribution.content_referrer === 'youtube' || attribution.content_referrer === 'note') {
+                trackGaEvent('content_lp_visit', {
+                    ...attribution,
+                    landing_page: window.location.pathname,
+                    event_category: 'content'
+                });
+            }
         }
 
         // GA4: お問い合わせ、LINE、YouTube導線の計測
@@ -954,7 +977,7 @@
             window.gtag('event', 'contact_form_submit', {
                 contact_method: 'form',
                 contact_action: 'submit_free_consultation',
-                content_referrer: getContentReferrer(),
+                ...getContentAttribution(),
                 event_category: 'contact',
                 event_callback: submitForm,
                 transport_type: 'beacon'
@@ -967,6 +990,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             updatePriceDisplay();
+            trackContentLpVisit();
         });
 
         function updatePriceDisplay() {
