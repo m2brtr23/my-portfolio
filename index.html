@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#242b25">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EgRGh+9rjikjffiLLlvxYpSx+jF4FTAxj8+LE1Yf+Qc=' 'sha256-1ghKXzBIzhV8H5TPtMcP6rTGSHFJnG4QbBp1npX+vgQ='; style-src 'self' 'sha256-zqIaCnmtcAG798ZcJyDfBRH+GtkN93x/BRbRvfkFIQA='; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; form-action https://formspree.io/f/mjkneokj; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EgRGh+9rjikjffiLLlvxYpSx+jF4FTAxj8+LE1Yf+Qc=' 'sha256-/NvDJ2tSuUNDlKLsmaoCXJnntIYwRImoP2O35+tmkVE='; style-src 'self' 'sha256-zqIaCnmtcAG798ZcJyDfBRH+GtkN93x/BRbRvfkFIQA='; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; form-action https://formspree.io/f/mjkneokj; base-uri 'none'">
 <link rel="canonical" href="https://ai-web-creator.jp/">
 <meta name="referrer" content="no-referrer">
 <title>お店と会社のホームページ制作｜AI Web Creator</title>
@@ -533,10 +533,21 @@ if (live) {
 
 
 const LINE_URL = "https://lin.ee/SyyT1EP";
+function handleLineEntry() {
+    trackGaEvent('line_consult_click', {
+        contact_method: 'line',
+        contact_action: 'open_line_consultation',
+        conversion_name_jp: 'LINEで無料相談をクリック',
+        ...getContentAttribution(),
+        event_category: 'contact'
+    });
+}
+
 function trackLineAppOpen() {
     trackGaEvent('line_app_open_click', {
         contact_method: 'line',
         contact_action: 'open_line_app',
+        conversion_name_jp: 'LINEアプリを開く',
         ...getContentAttribution(),
         event_category: 'contact'
     });
@@ -546,6 +557,7 @@ function trackLineAppOpen() {
 function trackNoteBlogClick() {
     trackGaEvent('note_blog_click', {
         link_destination: 'note',
+        conversion_name_jp: 'noteブログを開く',
         event_category: 'content'
     });
 }
@@ -555,30 +567,43 @@ function getContentAttribution() {
     const params = new URLSearchParams(window.location.search);
     const utmSource = (params.get('utm_source') || '').toLowerCase();
     const referrer = document.referrer.toLowerCase();
-    let contentReferrer = 'other';
+    let contentReferrerId = 'other';
 
     if (utmSource === 'youtube' || utmSource === 'note') {
-        contentReferrer = utmSource;
+        contentReferrerId = utmSource;
     } else if (referrer.includes('youtube.com') || referrer.includes('youtu.be')) {
-        contentReferrer = 'youtube';
+        contentReferrerId = 'youtube';
     } else if (referrer.includes('note.com')) {
-        contentReferrer = 'note';
+        contentReferrerId = 'note';
     }
 
+    const trafficSourceJp = contentReferrerId === 'youtube'
+        ? 'YouTube（AI実務ラボ）'
+        : contentReferrerId === 'note'
+            ? 'note'
+            : 'その他（検索・直接アクセス等）';
+
     return {
-        content_referrer: contentReferrer,
-        content_medium: params.get('utm_medium') || (contentReferrer === 'other' ? 'none' : 'referral'),
+        // GA4の既存カスタム定義「コンテンツ流入元」には日本語を送る
+        content_referrer: trafficSourceJp,
+        content_referrer_id: contentReferrerId,
+        content_medium: params.get('utm_medium') || (contentReferrerId === 'other' ? 'none' : 'referral'),
         content_campaign: params.get('utm_campaign') || 'unattributed',
-        content_item: params.get('utm_content') || 'not_specified'
+        content_item: params.get('utm_content') || `${trafficSourceJp}（掲載先未指定）`,
+        traffic_source_jp: trafficSourceJp,
+        content_item_jp: params.get('utm_content') || `${trafficSourceJp}（掲載先未指定）`
     };
 }
 
 function trackContentLpVisit() {
     const attribution = getContentAttribution();
-    if (attribution.content_referrer === 'youtube' || attribution.content_referrer === 'note') {
+    if (attribution.content_referrer_id === 'youtube' || attribution.content_referrer_id === 'note') {
         trackGaEvent('content_lp_visit', {
             ...attribution,
             landing_page: window.location.pathname,
+            conversion_name_jp: attribution.content_referrer_id === 'youtube'
+                ? 'YouTube（AI実務ラボ）経由のLP訪問'
+                : 'note経由のLP訪問',
             event_category: 'content'
         });
     }
@@ -611,6 +636,7 @@ function trackContactFormSubmit(event) {
     window.gtag('event', 'contact_form_submit', {
         contact_method: 'form',
         contact_action: 'submit_free_consultation',
+        conversion_name_jp: 'お問い合わせフォーム送信',
         ...getContentAttribution(),
         event_category: 'contact',
         event_callback: submitForm,
@@ -622,12 +648,13 @@ function trackContactFormSubmit(event) {
     return false;
 }
 
-
 if (live) {
   trackContentLpVisit();
   inquiry.addEventListener('submit', trackContactFormSubmit);
   for (const link of document.links) {
-    if (link.href === LINE_URL) link.addEventListener('click', trackLineAppOpen);
+    if (link.href === LINE_URL) {
+      link.addEventListener('click', link.classList.contains('line-open') ? trackLineAppOpen : handleLineEntry);
+    }
     if (link.hostname === 'note.com') link.addEventListener('click', trackNoteBlogClick);
   }
 }</script>
