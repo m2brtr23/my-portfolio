@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 190">
+<defs>
+  <linearGradient id="dusk" x2="0" y2="1">
+    <stop stop-color="#c8896e" stop-opacity="0"/>
+    <stop offset=".85" stop-color="#dc9870" stop-opacity=".62"/>
+  </linearGradient>
+  <pattern id="lit" width="51" height="27" patternUnits="userSpaceOnUse">
+    <path fill="#ffc688" d="M5 4h6v6H5zM15 4h6v6h-6zM34 18h10v5H34z"/>
+  </pattern>
+  <g id="shop">
+    <path fill="#13212b" d="M0 0h98v75H0zM-5 0l10-8h87l11 8z"/>
+    <path fill="#e1a66c" opacity=".82" d="M12 9h24v13H12zM44 9h8v13h-8zM70 9h15v13H70zM11 40h38v29H11zM65 40h21v29H65z"/>
+    <path fill="#0e1922" d="M-4 35l7-9h92l7 9zM23 8h2v16h-2zM29 40h3v30h-3zM74 40h2v30h-2z"/>
+    <path fill="#994e38" d="M62 38h27v13H62z"/>
+  </g>
+  <g id="pole" stroke="#101f29" stroke-width="4">
+    <path d="M0 0v160M-16 11h32M-9 22H9"/>
+    <path stroke-width="2" d="M-12 6v6M11 6v6"/>
+  </g>
+</defs>
+<path fill="url(#dusk)" d="M0 0h1440v190H0z"/>
+<path fill="#43515a" d="M0 93Q110 71 225 109T465 107Q577 79 721 115Q823 129 969 91T1211 106Q1322 57 1440 84V190H0Z"/>
+<path id="row" fill="#2b3c47" d="M0 87h120v14h72V76h15V63h25v13h26v42h72v-18h65v23h127V84h68v32h47v17h90v-24h45V85h66v37h109V94h55v26h105V69h74v50h110V82h29V70h23v12h26v22h81v86H0Z"/>
+<path fill="url(#lit)" opacity=".45" d="M198 80h55v48h-55zM530 86h54v38h-54zM779 91h53v41h-53zM1113 75h61v55h-61zM1337 86h68v34h-68z"/>
+<g fill="none" stroke="#192a35" stroke-width="1.5">
+  <path d="M-20 25Q94 72 174 39Q370 111 519 69Q758 135 993 54Q1130 97 1290 30L1460 62"/>
+  <path d="M-20 34Q81 87 174 46Q364 136 519 76Q761 146 993 61Q1120 113 1290 37L1460 76"/>
+</g>
+<use href="#pole" x="174" y="28"/><use href="#pole" x="519" y="58"/><use href="#pole" x="993" y="43"/><use href="#pole" x="1290" y="19"/>
+<path fill="#152530" d="M0 112h76v35h56l42-28 49 27h36v-28h98v26l65-22 63 23h85v-16h50v25h39l41-29 47 24h85v-31h90v28h110l47-35 50 35h76v-19h70v16h54v-32h81v79H0Z"/>
+<path fill="#ffc181" opacity=".65" d="M149 152h21v10h-21zM184 152h18v10h-18zM273 130h14v13h-14zM305 130h26v13h-26zM687 148h21v9h-21zM845 130h18v12h-18zM870 130h8v12h-8zM1064 148h26v16h-26zM1340 128h34v13h-34z"/>
+<use href="#shop" x="32" y="105"/><use href="#shop" x="346" y="133"/><use href="#shop" x="478" y="119"/><use href="#shop" x="731" y="139"/><use href="#shop" x="936" y="127"/><use href="#shop" x="1147" y="107"/><use href="#shop" x="1249" y="128"/>
+<path fill="#101c25" d="M0 172h232v-8h129v13h260v-9h80v12h185v-7h170v-6h87v10h297v13H0z"/>
+</svg>
