@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#242b25">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EgRGh+9rjikjffiLLlvxYpSx+jF4FTAxj8+LE1Yf+Qc=' 'sha256-/NvDJ2tSuUNDlKLsmaoCXJnntIYwRImoP2O35+tmkVE='; style-src 'self' 'sha256-zqIaCnmtcAG798ZcJyDfBRH+GtkN93x/BRbRvfkFIQA='; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; form-action https://formspree.io/f/mjkneokj; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-EgRGh+9rjikjffiLLlvxYpSx+jF4FTAxj8+LE1Yf+Qc=' 'sha256-qzBdJQWNZ2QaPo1MpzcyvYCtd6ODUZmMwSMIE7an/Lo='; style-src 'self' 'sha256-/M4ccyd1TKqOKCt6Oo0jy38RdNSw2CtsyeEFlwzgk30='; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; form-action https://formspree.io/f/mjkneokj; base-uri 'none'">
 <link rel="canonical" href="https://ai-web-creator.jp/">
 <meta name="referrer" content="no-referrer">
 <title>お店と会社のホームページ制作｜AI Web Creator</title>
@@ -255,6 +255,13 @@ footer{padding:28px 0;font-size:14px}
 }
 @media(max-width:520px){nav a[href="#work"]{display:none}}
 @media(max-width:370px){nav{gap:10px;font-size:13px}nav .button{padding:0 8px;font-size:13px}}
+
+.legal-link{display:inline-flex;align-items:center;gap:.55em;min-height:44px;color:var(--red);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.legal-link::after{content:'→';display:inline-block}
+.legal-link:hover{text-decoration-thickness:2px}
+.legal-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.payment,.terms p{text-wrap:pretty}
+.payment .legal-link{display:flex;width:fit-content}
 </style>
 </head>
 <body id="top">
@@ -336,7 +343,7 @@ footer{padding:28px 0;font-size:14px}
     <div><h3>公式サイト</h3><p>全3ページ。<i>トップ／</i><i>お店・事業の紹介／</i><i>アクセスとお問い合わせ</i></p><strong>150,000<small>円</small></strong></div>
   </div>
   <p class="note">独自ドメインの実費は別途かかります。税区分と総額はお見積もりでご確認ください。</p>
-  <p class="note payment">クレジットカード（Square）でお支払いいただけます。<a href="https://ai-web-creator.jp/law">特定商取引法に基づく表記</a></p>
+  <p class="note payment"><span class="phrase">クレジットカード（Square）で</span><span class="phrase">お支払いいただけます。</span><a class="legal-link" href="https://ai-web-creator.jp/legal/tokushoho/">特定商取引法に基づく表記</a></p>
   <div class="costs">
     <div><h3>単品で頼む場合</h3><dl>
       <div><dt>LP単体</dt><dd><span class="yen">60,000円〜</span></dd></div>
@@ -370,7 +377,7 @@ footer{padding:28px 0;font-size:14px}
     </details>
     <details><summary>決済完了後の返品・キャンセル・返金</summary>
       <p>商品（デジタルコンテンツ・制作物）の性質上、決済完了後の返品・キャンセル・返金についてはお受けできません。ただし、当方の責による不備があった場合は、速やかに修正対応いたします。</p>
-      <p>詳しくは<a href="https://ai-web-creator.jp/law">特定商取引法に基づく表記</a>をご覧ください。</p>
+      <p><a class="legal-link" href="https://ai-web-creator.jp/legal/tokushoho/">特定商取引法に基づく表記</a></p>
     </details>
   </section>
   <details class="calc"><summary>5年間の費用を試算する</summary>
@@ -442,7 +449,13 @@ footer{padding:28px 0;font-size:14px}
 </aside>
 </main>
 <footer><a class="brand" href="#top">AI Web Creator</a><a href="#top">ページ上部へ ↑</a></footer>
-<script>const initial = document.querySelector('#initial');
+<script>function openInquiry() {
+  if (location.hash === '#inquiry') document.getElementById('inquiry').open = true;
+}
+openInquiry();
+window.addEventListener('hashchange', openInquiry);
+
+const initial = document.querySelector('#initial');
 const monthly = document.querySelector('#monthly');
 const result = document.querySelector('output');
 const hint = result.textContent;
